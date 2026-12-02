@@ -4,16 +4,18 @@ Prepared on December 2, 2026.
 
 ## Completed
 
-- `npm test`: **14 passed, 0 failed**, using Node 24.22.3.
+- `npm test`: **18 passed, 0 failed**, using Node 24.22.3.
 - `npm run build`: successfully generated the standalone HTML from source.
 - `node --check` on the core, UI script and build script: passed.
 - Static HTML checks: unique element IDs; two embedded scripts; no external resource elements in the standalone build.
 
 The automated core tests cover field normalization and validation, optional and three-dimensional sizes, duplicate IDs, Unicode JSON round trips, malformed/unsupported/oversized backups, record limits, unknown-field stripping, successful merges, atomic conflict rejection, CSV escaping, formula-prefix neutralization, ID generation and preservation of HTML-like metadata as literal data.
 
-## Browser backup and restore test
+The Node tests also run the actual app script in simulated tabs with shared storage. They cover stale saves, overlapping saves, stale imports and sample loads, and the session-only fallback when locking is unavailable.
 
-The included Chromium test covers saving a fictional artwork, downloading a JSON backup, restoring it into a fresh browser context, and skipping an identical second import. From the project root, run:
+## Browser backup, restore, and stale-tab tests
+
+The included Chromium test covers saving a fictional artwork, downloading a JSON backup, restoring it into a fresh browser context, and skipping an identical second import. A second test verifies that a stale tab cannot erase a record saved from another tab on the same origin. From the project root, run:
 
 ```sh
 npm run build

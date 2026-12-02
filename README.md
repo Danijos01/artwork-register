@@ -32,6 +32,7 @@ No account, backend, runtime package install, API key or paid service is require
 ## Limits
 
 - Up to 250 artworks per archive in this version. JSON imports are limited to 5 MB.
+- Use one tab for editing. If another tab saved first, the app keeps your unsaved form and asks you to copy your changes before reloading. Browsers without cross-tab locking keep edits in the current session only; export a JSON backup before closing.
 - Browser storage can fail, be cleared, or vary for local files and private browsing. A download notice confirms only that a download was requested, not that you saved it.
 - Records are local to this browser/device. There is no account sync or backup server.
 - Certificate drafts do not establish authenticity, provenance, title or legal ownership. The app does not verify any of these.

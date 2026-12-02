@@ -8,6 +8,8 @@
   let selectedId = null;
   let storageAvailable = true;
   let storageBlockedByInvalidData = false;
+  let storedRaw = null;
+  let writing = false;
   let emptyFormState = '';
   function node(tag, text, className) {
     const element = document.createElement(tag);
@@ -25,13 +27,37 @@
     $('storage-note').textContent = message;
     $('storage-note').className = storageAvailable ? '' : 'warning';
   }
-  function persist() {
-    if (!storageBlockedByInvalidData) {
-      try { localStorage.setItem(storageKey, Core.serializeBackup(records)); storageAvailable = true; }
-      catch (_) { storageAvailable = false; }
+  async function persist(next) {
+    if (writing) throw new Error('Another change is in progress. Try again in a moment.');
+    writing = true;
+    form.inert = true;
+    try {
+      if (storageAvailable) {
+        const raw = Core.serializeBackup(next);
+        await navigator.locks.request(storageKey, { ifAvailable: true }, lock => {
+          if (!lock) throw new Error('Another tab is saving. Wait a moment, then try again.');
+          if (localStorage.getItem(storageKey) !== storedRaw) {
+            throw new Error('The archive changed in another tab. Nothing was saved. Copy any unsaved details, then reload this tab before trying again.');
+          }
+          try {
+            localStorage.setItem(storageKey, raw);
+            storedRaw = raw;
+          } catch (_) {
+            // Keep edits exportable without overwriting the browser archive.
+            storageAvailable = false;
+          }
+        }).catch(error => {
+          if (error.name !== 'SecurityError' && error.name !== 'NotSupportedError') throw error;
+          storageAvailable = false;
+        });
+      }
+      records = next;
+      storageNote();
+      return storageAvailable;
+    } finally {
+      writing = false;
+      form.inert = false;
     }
-    storageNote();
-    return storageAvailable;
   }
   function dirty() {
     if (!selectedId) return JSON.stringify([...new FormData(form)]) !== emptyFormState;
@@ -39,7 +65,7 @@
     try { return JSON.stringify(prior) !== JSON.stringify(Core.normalizeRecord(Object.fromEntries(new FormData(form)))); }
     catch (_) { return true; }
   }
-  function discardAllowed() { return !dirty() || window.confirm('Discard the unsaved changes in the editor?'); }
+  function discardAllowed() { return !writing && (!dirty() || window.confirm('Discard the unsaved changes in the editor?')); }
   function resetEditor(focus = false) {
     selectedId = null;
     form.reset();
@@ -76,11 +102,13 @@
       if (!records.length) {
         const sample = node('button', 'Load a fictional sample', 'button');
         sample.type = 'button';
-        sample.addEventListener('click', () => {
+        sample.addEventListener('click', async () => {
           if (!discardAllowed()) return;
-          records = [Core.normalizeRecord({ id: 'ART-0001', title: 'Study in Light — sample', artist: 'Example Artist', year: 2026, medium: 'Acrylic on canvas', height: 40, width: 40, unit: 'cm', edition: 'Unique work', notes: 'Fictional sample. Replace with your own artwork.' })];
-          const saved = persist(); resetEditor(); render();
-          notice('Fictional sample added.' + (saved ? '' : ' Download a JSON backup before closing.'));
+          const next = [Core.normalizeRecord({ id: 'ART-0001', title: 'Study in Light — sample', artist: 'Example Artist', year: 2026, medium: 'Acrylic on canvas', height: 40, width: 40, unit: 'cm', edition: 'Unique work', notes: 'Fictional sample. Replace with your own artwork.' })];
+          try {
+            const saved = await persist(next); resetEditor(); render();
+            notice('Fictional sample added.' + (saved ? '' : ' Download a JSON backup before closing.'));
+          } catch (error) { notice(error.message, true); }
         });
         empty.append(sample);
       }
@@ -101,14 +129,13 @@
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   function formError(message) { $('form-error').textContent = message; $('form-error').hidden = false; }
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     try {
       const record = Core.normalizeRecord(Object.fromEntries(new FormData(form)));
       if (records.some(r => r.id !== selectedId && r.id.toLowerCase() === record.id.toLowerCase())) throw new Error('That artwork ID already exists. Choose another ID.');
       const next = selectedId ? records.map(r => r.id === selectedId ? record : r) : [...records, record];
-      records = Core.validateCollection(next);
-      const saved = persist();
+      const saved = await persist(Core.validateCollection(next));
       selectedId = record.id;
       $('editor-title').textContent = 'Artwork details'; $('edit-badge').textContent = 'SAVED RECORD'; $('certificate').disabled = false; $('delete').hidden = false; $('form-error').hidden = true;
       render(); notice(record.id + (saved ? ' saved on this browser. Download a backup to keep a separate copy.' : ' added to this session. Download a JSON backup before closing.'));
@@ -116,10 +143,12 @@
   });
   $('new').addEventListener('click', () => { if (discardAllowed()) { resetEditor(true); render(); } });
   $('search').addEventListener('input', render);
-  $('delete').addEventListener('click', () => {
-    if (!selectedId || !window.confirm('Delete ' + selectedId + '? This cannot be undone. Download a JSON backup first if you need a copy.')) return;
-    records = records.filter(r => r.id !== selectedId); const saved = persist(); resetEditor(); render();
-    notice('Artwork deleted.' + (saved ? '' : ' Download a JSON backup to preserve this session.'));
+  $('delete').addEventListener('click', async () => {
+    if (writing || !selectedId || !window.confirm('Delete ' + selectedId + '? This cannot be undone. Download a JSON backup first if you need a copy.')) return;
+    try {
+      const saved = await persist(records.filter(r => r.id !== selectedId)); resetEditor(); render();
+      notice('Artwork deleted.' + (saved ? '' : ' Download a JSON backup to preserve this session.'));
+    } catch (error) { notice(error.message, true); }
   });
   $('backup').addEventListener('click', () => {
     download(Core.serializeBackup(records), 'artwork-register-backup.json', 'application/json');
@@ -137,8 +166,7 @@
       if (file.size > 5000000) throw new Error('Backup is too large. Choose a JSON file smaller than 5 MB.');
       const imported = Core.parseBackup(await file.text());
       const merged = Core.mergeRecords(records, imported);
-      records = merged.records;
-      const saved = persist();
+      const saved = await persist(merged.records);
       if (!selectedId && !dirty()) resetEditor();
       render();
       notice(`${merged.added} artwork(s) imported; ${merged.skipped} identical record(s) skipped.` + (saved ? '' : ' Download a JSON backup before closing.'));
@@ -161,14 +189,14 @@
     certificate(record); window.print();
   });
   window.addEventListener('afterprint', () => { $('certificate-sheet').hidden = true; });
-  window.addEventListener('beforeunload', event => { if (dirty() || (!storageAvailable && records.length)) { event.preventDefault(); event.returnValue = ''; } });
+  window.addEventListener('beforeunload', event => { if (writing || dirty() || (!storageAvailable && records.length)) { event.preventDefault(); event.returnValue = ''; } });
   try {
-    const raw = localStorage.getItem(storageKey);
-    if (raw) {
-      try { records = Core.parseBackup(raw); }
+    storedRaw = localStorage.getItem(storageKey);
+    if (storedRaw !== null) {
+      try { records = Core.parseBackup(storedRaw); }
       catch (_) { storageBlockedByInvalidData = true; storageAvailable = false; notice('The stored archive could not be read. Existing stored data has been left untouched. Import a known good backup to work in this session.', true); }
     }
-    if (!storageBlockedByInvalidData) { localStorage.setItem(storageKey + '-check', '1'); localStorage.removeItem(storageKey + '-check'); }
+    if (typeof navigator.locks?.request !== 'function') storageAvailable = false;
   } catch (_) { storageAvailable = false; }
   storageNote(); resetEditor(); render();
 })();
