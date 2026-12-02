@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A free, offline artwork register. Keep portable records and prepare unsigned certificate drafts.">
+  <title>Artwork Register</title>
+  <style>
+:root{--paper:#f5f3ee;--white:#fffefa;--ink:#232a25;--muted:#6b7067;--line:#dadcd1;--accent:#697b49;--error:#8b3931;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);font-size:15px}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,a,label.file-button{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}a{color:inherit}.skip{position:absolute;top:-70px;left:20px;background:white;padding:14px;z-index:5}.skip:focus{top:10px}.masthead{max-width:1500px;padding:34px 5vw;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{display:flex;gap:13px;align-items:center;text-decoration:none;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.04em}.mark{width:49px;height:49px;background:var(--ink);color:var(--paper);font:italic 42px Georgia,serif;text-align:center;padding-right:4px}.header-note{text-align:right;font:italic 17px Georgia,serif}.header-note span{display:block;margin-top:9px;font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}main{max-width:1500px;margin:auto;padding:0 5vw}.intro{display:grid;grid-template-columns:1fr 290px;gap:50px;align-items:center;padding:56px 0 49px}.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--accent);font-weight:700;margin:0 0 14px}h1{font:normal clamp(50px,5vw,76px)/.98 Georgia,serif;letter-spacing:-.045em;margin:0 0 23px}h2{font:normal 28px/1.2 Georgia,serif;letter-spacing:-.025em;margin:0}.lede{line-height:1.65;color:var(--muted);font-size:14px;margin:0}.privacy{border-left:1px solid var(--line);padding-left:27px;font-size:12px;line-height:1.65}.privacy strong{display:block;font-size:13px}.privacy p{margin:8px 0 0;color:var(--muted)}.privacy-icon{font-size:32px;line-height:1.2;color:var(--accent);display:block;margin-bottom:9px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,1fr);gap:38px;border-top:1px solid var(--line);padding-top:32px}.archive{min-width:0}.editor{background:var(--white);border:1px solid var(--line);padding:27px;border-radius:4px;min-width:0}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.section-heading .eyebrow{margin-bottom:8px}#count{font:12px Arial,sans-serif;color:var(--muted);vertical-align:middle;border:1px solid var(--line);padding:4px 8px;border-radius:20px;margin-left:7px}.button{border:1px solid #c8cdc1;padding:11px 14px;border-radius:3px;background:transparent;color:var(--ink);font-size:12px;line-height:1.4;display:inline-flex;justify-content:center;align-items:center;min-height:40px;text-decoration:none;font-weight:600}.button:hover:not(:disabled){background:#e9ede1}.button.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}.button.dark:hover{background:#3e493c}.badge{font-size:9px;letter-spacing:.1em;white-space:nowrap;background:#eaf0df;color:#536437;padding:7px 9px;border-radius:2px}input,textarea,select{width:100%;background:transparent;border:1px solid #cdd0c5;border-radius:3px;padding:11px;color:var(--ink);font-size:14px;line-height:1.4;min-width:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:2px}button:focus-visible,a:focus-visible,.file-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}label{display:block;font-size:12px;font-weight:600;line-height:1.5;margin:0 0 16px}label input,label textarea,label select{display:block;margin-top:6px;font-weight:400}.search-label{font-weight:400;margin-bottom:6px;color:var(--muted);font-size:11px}#search{background:var(--white);margin-bottom:18px}.artwork-list{min-height:245px}.artwork-card{border:1px solid var(--line);border-left:3px solid transparent;border-radius:3px;background:var(--white);padding:17px 18px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:14px}.artwork-card.selected{border-left-color:var(--accent);background:#f1f4e9}.artwork-card h3{font:normal 21px Georgia,serif;overflow-wrap:anywhere;margin:6px 0}.artwork-card p{margin:4px 0;font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.record-id{font-size:10px;letter-spacing:.09em;color:var(--accent);font-weight:700;overflow-wrap:anywhere}.record-status{font-size:10px;text-transform:uppercase;letter-spacing:.08em}.card-text{min-width:0}.text-button{padding:8px 0;border:0;background:none;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}.danger{color:var(--error)}.empty{border:1px dashed #c4cabb;padding:42px 22px;text-align:center;border-radius:3px;margin-bottom:20px}.empty h3{font:normal 26px Georgia,serif;margin:0 0 12px}.empty p{font-size:13px;line-height:1.65;color:var(--muted);max-width:300px;margin:0 auto 15px}.archive-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.file-button{margin:0;cursor:pointer}.file-input{position:absolute;width:1px;height:1px;opacity:0;padding:0}.file-input:focus-visible+*{outline:2px solid var(--accent)}.helper{font-size:11px;color:var(--muted);line-height:1.6;font-weight:400;margin:10px 0 0}.required-note{margin-top:-12px;margin-bottom:20px}#id-help{margin:-8px 0 17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dimensions{display:grid;grid-template-columns:1fr 1fr 1fr 65px;gap:10px}fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px;font-size:12px;font-weight:600}.muted{color:var(--muted);font-weight:400;font-size:10px;margin-left:8px}.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:23px}.form-actions .danger{margin-left:auto}.notice{border:1px solid #b8c5a5;background:#edf2e5;padding:13px 17px;font-size:13px;line-height:1.5;margin-bottom:20px;overflow-wrap:anywhere}.notice.error,.form-error{color:var(--error);border-color:#d5b5ad;background:#f8ece8}.form-error{padding:12px;border:1px solid #d5b5ad;font-size:12px;line-height:1.5}footer{margin-top:48px;padding:22px 0 32px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;gap:30px;justify-content:space-between;line-height:1.7}footer p{margin:0;max-width:450px}footer span{padding:0 8px}#storage-note.warning{color:var(--error);font-weight:600}[hidden]{display:none!important}.certificate{font-family:Georgia,serif;color:#202820;padding:18mm;max-width:200mm;margin:auto}.certificate .cert-top{font:10px Arial,sans-serif;letter-spacing:3px;margin:0 0 30px}.certificate h1{font:normal 36px/1.2 Georgia,serif;letter-spacing:-1px;margin:12px 0}.certificate .cert-draft{font:11px Arial,sans-serif;color:#555;letter-spacing:1px}.certificate .cert-title{font:normal 29px Georgia,serif;margin:32px 0 20px;overflow-wrap:anywhere}.certificate dl{display:grid;grid-template-columns:110px 1fr;gap:14px 18px;line-height:1.5;font-size:13px}.certificate dt{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#555}.certificate dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.certificate .cert-statement{font-size:13px;line-height:1.7;margin:35px 0 50px}.certificate .signature{border-top:1px solid #555;padding-top:10px;margin-top:55px;font:11px Arial,sans-serif;width:70%}.certificate .cert-footer{font:10px/1.6 Arial,sans-serif;color:#666;margin-top:35px}
+@media(max-width:1000px){.workspace{gap:22px}.editor{padding:21px}.intro{grid-template-columns:1fr 250px}.section-heading{align-items:flex-start;flex-wrap:wrap}.header-note{font-size:15px}.badge{display:none}}
+@media(max-width:760px){.masthead{padding:22px 6vw}.header-note{font-size:0}.header-note span{font-size:9px;max-width:140px;line-height:1.5;margin:0}main{padding:0 6vw}.intro{grid-template-columns:1fr;gap:25px;padding:36px 0 30px}.privacy{padding-left:17px}.privacy-icon{display:none}.privacy p{max-width:510px}h1{font-size:58px}.workspace{grid-template-columns:1fr;gap:28px;padding-top:25px}.artwork-list{min-height:100px}.empty{padding:28px 18px}.archive-actions .button{flex:1}.editor{padding:22px 18px}.section-heading{align-items:center}.two{gap:11px}.dimensions{gap:7px;grid-template-columns:1fr 1fr 1fr 58px}.dimensions input{padding:10px 7px}.dimensions select{padding:10px 5px}.muted{display:block;margin:5px 0 0}.desktop{display:none}footer{display:block;margin-top:32px}footer p+p{margin-top:10px}}
+@media print{@page{size:letter;margin:12mm}html,body{background:white!important}body>*{display:none!important}#certificate-sheet:not([hidden]){display:block!important}.certificate{padding:8mm;max-width:none}.certificate dl{break-inside:auto}.certificate dt,.certificate dd{break-inside:avoid}.certificate .signature{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to artworks</a>
+  <header class="masthead">
+    <a class="brand" href="#main" aria-label="Artwork Register home"><span class="mark" aria-hidden="true">a.</span><span>Artwork<br>Register</span></a>
+    <div class="header-note">A little order for your life's work.<span>PRIVATE BY DEFAULT · VERSION 0.1</span></div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">THE STUDIO, IN ORDER</p><h1 id="page-title">Make room<br>for the work.</h1><p class="lede">Keep your artwork records together. Export your archive.<br class="desktop"> Prepare a certificate draft when the work is ready to leave.</p></div>
+      <aside class="privacy"><span class="privacy-icon" aria-hidden="true">○</span><strong>Your records stay here.</strong><p>No account. No uploads. No analytics. This app makes no network requests. Download a JSON backup regularly; browser storage can be cleared or unavailable.</p><p id="storage-note" role="status"></p></aside>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="workspace" aria-label="Artwork workspace">
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="archive-title">The register <span id="count">0</span></h2></div><button id="new" class="button dark">+ New artwork</button></div>
+        <label class="search-label" for="search">Search artworks</label><input id="search" type="search" placeholder="Search by title, artist or ID…" maxlength="200">
+        <div id="artworks" class="artwork-list"></div>
+        <div class="archive-actions"><button id="backup" class="button">Download JSON backup</button><button id="csv" class="button">Export CSV</button><button id="import-trigger" class="button" type="button">Import JSON backup</button><input id="import" type="file" accept=".json,application/json" hidden></div>
+        <p class="helper">JSON preserves your full archive. CSV is for spreadsheets. Import merges new records and blocks conflicting IDs without overwriting your work.</p>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="section-heading"><div><p class="eyebrow">THE DETAILS MATTER</p><h2 id="editor-title">New artwork</h2></div><span id="edit-badge" class="badge">DRAFT RECORD</span></div>
+        <p class="helper required-note">Fields marked * are required.</p>
+        <form id="artwork-form">
+          <div class="two"><label>Artwork ID *<input name="id" required maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]*" autocomplete="off" aria-describedby="id-help"></label><label>Year<input name="year" type="number" min="1" max="9999" step="1" inputmode="numeric"></label></div>
+          <p id="id-help" class="helper">Use a unique, permanent ID. For example: DL-0001.</p>
+          <label>Artwork title *<input name="title" required maxlength="200"></label>
+          <label>Artist *<input name="artist" required maxlength="200" autocomplete="off"></label>
+          <label>Medium / materials *<textarea name="medium" required maxlength="500" rows="2" placeholder="Acrylic and marble dust on canvas"></textarea></label>
+          <fieldset><legend>Dimensions <span class="muted">optional · H × W × D</span></legend><div class="dimensions"><label>Height<input name="height" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Width<input name="width" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Depth<input name="depth" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Unit<select name="unit"><option value="cm">cm</option><option value="in">in</option></select></label></div></fieldset>
+          <div class="two"><label>Original / edition<input name="edition" maxlength="100" placeholder="Unique work or 1/10"></label><label>Availability<select name="status"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label></div>
+          <label>Private studio notes<textarea name="notes" maxlength="3000" rows="3" placeholder="Condition, exhibition history or reminders. Notes are excluded from the certificate draft."></textarea></label>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button type="submit" class="button dark">Save artwork</button><button id="certificate" type="button" class="button" disabled>Print certificate draft</button><button id="delete" type="button" class="text-button danger" hidden>Delete</button></div>
+        </form>
+      </section>
+    </section>
+    <footer><p>ARTWORK REGISTER <span>—</span> An open-source studio utility.</p><p>Certificate drafts record your information; they do not verify authorship, provenance or ownership. Version 0.1 · MIT License</p></footer>
+  </main>
+  <section id="certificate-sheet" aria-label="Unsigned certificate draft" hidden></section>
+  <noscript><p class="notice">Enable JavaScript to use this offline artwork register.</p></noscript>
+  <script>
+/* Artwork Register — MIT License. See LICENSE. No runtime dependencies. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ArtworkRegister = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const VERSION = 1;
+  const MAX_RECORDS = 250;
+  const STATUSES = ['available', 'reserved', 'sold'];
+  function fail(message) { throw new Error(message); }
+  function text(value, field, max, required = false) {
+    if (value === undefined || value === null) value = '';
+    if (typeof value !== 'string') fail(`${field} must be text.`);
+    const result = value.trim();
+    if (required && !result) fail(`${field} is required.`);
+    if (result.length > max) fail(`${field} must be ${max} characters or fewer.`);
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(result)) fail(`${field} contains unsupported control characters.`);
+    return result;
+  }
+  function number(value, field, max = 100000) {
+    if (value === '' || value === null || value === undefined) return null;
+    if (!['number', 'string'].includes(typeof value) || (typeof value === 'string' && !value.trim())) fail(`${field} must be a positive number.`);
+    const result = Number(value);
+    if (!Number.isFinite(result) || result <= 0 || result > max) fail(`${field} must be greater than 0 and no more than ${max}.`);
+    return result;
+  }
+  function normalizeRecord(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) fail('Each artwork must be an object.');
+    const id = text(input.id, 'Artwork ID', 64, true);
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(id)) fail('Artwork ID must start with a letter or number and use only letters, numbers, dots, underscores or hyphens.');
+    const year = number(input.year, 'Year', 9999);
+    if (year !== null && !Number.isInteger(year)) fail('Year must be a whole number.');
+    const height = number(input.height, 'Height');
+    const width = number(input.width, 'Width');
+    const depth = number(input.depth, 'Depth');
+    if ((height === null) !== (width === null)) fail('Enter both height and width, or leave both empty.');
+    if (depth !== null && height === null) fail('Depth requires height and width.');
+    const unit = input.unit === undefined ? 'cm' : input.unit;
+    if (!['cm', 'in'].includes(unit)) fail('Unit must be cm or in.');
+    const status = input.status === undefined ? 'available' : input.status;
+    if (!STATUSES.includes(status)) fail('Status must be available, reserved or sold.');
+    return {
+      id,
+      title: text(input.title, 'Title', 200, true),
+      artist: text(input.artist, 'Artist', 200, true),
+      year,
+      medium: text(input.medium, 'Medium / materials', 500, true),
+      height, width, depth, unit,
+      edition: text(input.edition, 'Original / edition', 100),
+      status,
+      notes: text(input.notes, 'Notes', 3000)
+    };
+  }
+  const key = record => record.id.toLowerCase();
+  function validateCollection(records) {
+    if (!Array.isArray(records)) fail('Records must be an array.');
+    if (records.length > MAX_RECORDS) fail(`This version supports up to ${MAX_RECORDS} artworks.`);
+    const result = records.map(normalizeRecord);
+    const ids = new Set();
+    for (const record of result) {
+      if (ids.has(key(record))) fail(`Duplicate artwork ID: ${record.id}.`);
+      ids.add(key(record));
+    }
+    return result;
+  }
+  function serializeBackup(records) {
+    return JSON.stringify({ format: 'artwork-register', version: VERSION, records: validateCollection(records) }, null, 2);
+  }
+  function parseBackup(raw) {
+    if (typeof raw !== 'string' || raw.length > 5000000) fail('Backup must be JSON text smaller than 5 MB.');
+    let data;
+    try { data = JSON.parse(raw); } catch (_) { fail('This file is not valid JSON.'); }
+    if (!data || data.format !== 'artwork-register' || data.version !== VERSION) fail('Unsupported backup. Choose an Artwork Register version 1 JSON backup.');
+    return validateCollection(data.records);
+  }
+  function mergeRecords(existing, incoming) {
+    const current = validateCollection(existing);
+    const additions = validateCollection(incoming);
+    const byId = new Map(current.map(record => [key(record), record]));
+    let added = 0;
+    let skipped = 0;
+    for (const record of additions) {
+      const prior = byId.get(key(record));
+      if (prior) {
+        if (JSON.stringify(prior) !== JSON.stringify(record)) fail(`Artwork ID ${record.id} already exists with different details. Nothing was imported. Change the conflicting ID in a copy of the backup first.`);
+        skipped++;
+      } else { byId.set(key(record), record); added++; }
+    }
+    return { records: validateCollection([...byId.values()]), added, skipped };
+  }
+  function dimensionsLabel(record) {
+    const r = normalizeRecord(record);
+    if (r.height === null) return 'Not recorded';
+    return [r.height, r.width, ...(r.depth === null ? [] : [r.depth])].join(' × ') + ' ' + r.unit + (r.depth === null ? ' (H × W)' : ' (H × W × D)');
+  }
+  function csvCell(value) {
+    let s = value === null || value === undefined ? '' : String(value);
+    // Quoting alone does not prevent spreadsheet formula execution.
+    if (/^[\s\uFEFF]*[=+\-@]/u.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function toCSV(records) {
+    const columns = ['id', 'title', 'artist', 'year', 'medium', 'height', 'width', 'depth', 'unit', 'edition', 'status', 'notes'];
+    return [columns.map(csvCell).join(','), ...validateCollection(records).map(r => columns.map(c => csvCell(r[c])).join(','))].join('\r\n');
+  }
+  function nextId(records) {
+    const ids = new Set(validateCollection(records).map(key));
+    let i = 1;
+    while (ids.has('art-' + String(i).padStart(4, '0'))) i++;
+    return 'ART-' + String(i).padStart(4, '0');
+  }
+  return Object.freeze({ VERSION, MAX_RECORDS, normalizeRecord, validateCollection, serializeBackup, parseBackup, mergeRecords, dimensionsLabel, toCSV, nextId });
+});
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const Core = globalThis.ArtworkRegister;
+  const $ = id => document.getElementById(id);
+  const form = $('artwork-form');
+  const storageKey = 'artwork-register-v1';
+  let records = [];
+  let selectedId = null;
+  let storageAvailable = true;
+  let storageBlockedByInvalidData = false;
+  let storedRaw = null;
+  let writing = false;
+  let emptyFormState = '';
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+  function notice(message, error = false) {
+    $('notice').textContent = message;
+    $('notice').className = 'notice' + (error ? ' error' : '');
+    $('notice').hidden = false;
+  }
+  function storageNote() {
+    const message = storageAvailable ? 'Saved on this browser only. Keep a JSON backup.' : storageBlockedByInvalidData ? 'The existing browser archive could not be read. It has been left untouched. Changes in this session need a JSON backup.' : 'Browser storage is unavailable. Changes remain in this session only. Download a JSON backup before closing.';
+    $('storage-note').textContent = message;
+    $('storage-note').className = storageAvailable ? '' : 'warning';
+  }
+  async function persist(next) {
+    if (writing) throw new Error('Another change is in progress. Try again in a moment.');
+    writing = true;
+    form.inert = true;
+    try {
+      if (storageAvailable) {
+        const raw = Core.serializeBackup(next);
+        await navigator.locks.request(storageKey, { ifAvailable: true }, lock => {
+          if (!lock) throw new Error('Another tab is saving. Wait a moment, then try again.');
+          if (localStorage.getItem(storageKey) !== storedRaw) {
+            throw new Error('The archive changed in another tab. Nothing was saved. Copy any unsaved details, then reload this tab before trying again.');
+          }
+          try {
+            localStorage.setItem(storageKey, raw);
+            storedRaw = raw;
+          } catch (_) {
+            // Keep edits exportable without overwriting the browser archive.
+            storageAvailable = false;
+          }
+        }).catch(error => {
+          if (error.name !== 'SecurityError' && error.name !== 'NotSupportedError') throw error;
+          storageAvailable = false;
+        });
+      }
+      records = next;
+      storageNote();
+      return storageAvailable;
+    } finally {
+      writing = false;
+      form.inert = false;
+    }
+  }
+  function dirty() {
+    if (!selectedId) return JSON.stringify([...new FormData(form)]) !== emptyFormState;
+    const prior = records.find(r => r.id === selectedId);
+    try { return JSON.stringify(prior) !== JSON.stringify(Core.normalizeRecord(Object.fromEntries(new FormData(form)))); }
+    catch (_) { return true; }
+  }
+  function discardAllowed() { return !writing && (!dirty() || window.confirm('Discard the unsaved changes in the editor?')); }
+  function resetEditor(focus = false) {
+    selectedId = null;
+    form.reset();
+    form.elements.id.value = Core.nextId(records);
+    emptyFormState = JSON.stringify([...new FormData(form)]);
+    $('editor-title').textContent = 'New artwork';
+    $('edit-badge').textContent = 'DRAFT RECORD';
+    $('certificate').disabled = true;
+    $('delete').hidden = true;
+    $('form-error').hidden = true;
+    if (focus) form.elements.title.focus();
+  }
+  function edit(record) {
+    if (!discardAllowed()) return;
+    selectedId = record.id;
+    for (const [field, value] of Object.entries(record)) if (form.elements.namedItem(field)) form.elements.namedItem(field).value = value === null ? '' : value;
+    $('editor-title').textContent = 'Artwork details';
+    $('edit-badge').textContent = 'SAVED RECORD';
+    $('delete').hidden = false;
+    $('certificate').disabled = false;
+    $('form-error').hidden = true;
+    render();
+    form.elements.title.focus();
+  }
+  function render() {
+    $('count').textContent = String(records.length);
+    const query = $('search').value.trim().toLowerCase();
+    const shown = records.filter(r => [r.id, r.title, r.artist].some(value => value.toLowerCase().includes(query)));
+    const list = $('artworks');
+    list.replaceChildren();
+    if (!shown.length) {
+      const empty = node('div', undefined, 'empty');
+      empty.append(node('h3', records.length ? 'No matching artworks.' : 'Every archive starts somewhere.'), node('p', records.length ? 'Try another title, artist or artwork ID.' : 'Add your first artwork using the form, or explore with a fictional sample.'));
+      if (!records.length) {
+        const sample = node('button', 'Load a fictional sample', 'button');
+        sample.type = 'button';
+        sample.addEventListener('click', async () => {
+          if (!discardAllowed()) return;
+          const next = [Core.normalizeRecord({ id: 'ART-0001', title: 'Study in Light — sample', artist: 'Example Artist', year: 2026, medium: 'Acrylic on canvas', height: 40, width: 40, unit: 'cm', edition: 'Unique work', notes: 'Fictional sample. Replace with your own artwork.' })];
+          try {
+            const saved = await persist(next); resetEditor(); render();
+            notice('Fictional sample added.' + (saved ? '' : ' Download a JSON backup before closing.'));
+          } catch (error) { notice(error.message, true); }
+        });
+        empty.append(sample);
+      }
+      list.append(empty);
+    }
+    for (const record of shown) {
+      const card = node('article', undefined, 'artwork-card' + (selectedId === record.id ? ' selected' : ''));
+      const details = node('div', undefined, 'card-text');
+      details.append(node('span', record.id + ' · ' + record.status.toUpperCase(), 'record-id'), node('h3', record.title), node('p', record.artist + (record.year ? ' · ' + record.year : '')), node('p', Core.dimensionsLabel(record)));
+      const button = node('button', 'Edit', 'text-button');
+      button.type = 'button'; button.setAttribute('aria-label', 'Edit ' + record.title); button.addEventListener('click', () => edit(record));
+      card.append(details, button); list.append(card);
+    }
+  }
+  function download(content, filename, type) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = node('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function formError(message) { $('form-error').textContent = message; $('form-error').hidden = false; }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const record = Core.normalizeRecord(Object.fromEntries(new FormData(form)));
+      if (records.some(r => r.id !== selectedId && r.id.toLowerCase() === record.id.toLowerCase())) throw new Error('That artwork ID already exists. Choose another ID.');
+      const next = selectedId ? records.map(r => r.id === selectedId ? record : r) : [...records, record];
+      const saved = await persist(Core.validateCollection(next));
+      selectedId = record.id;
+      $('editor-title').textContent = 'Artwork details'; $('edit-badge').textContent = 'SAVED RECORD'; $('certificate').disabled = false; $('delete').hidden = false; $('form-error').hidden = true;
+      render(); notice(record.id + (saved ? ' saved on this browser. Download a backup to keep a separate copy.' : ' added to this session. Download a JSON backup before closing.'));
+    } catch (error) { formError(error.message); }
+  });
+  $('new').addEventListener('click', () => { if (discardAllowed()) { resetEditor(true); render(); } });
+  $('search').addEventListener('input', render);
+  $('delete').addEventListener('click', async () => {
+    if (writing || !selectedId || !window.confirm('Delete ' + selectedId + '? This cannot be undone. Download a JSON backup first if you need a copy.')) return;
+    try {
+      const saved = await persist(records.filter(r => r.id !== selectedId)); resetEditor(); render();
+      notice('Artwork deleted.' + (saved ? '' : ' Download a JSON backup to preserve this session.'));
+    } catch (error) { notice(error.message, true); }
+  });
+  $('backup').addEventListener('click', () => {
+    download(Core.serializeBackup(records), 'artwork-register-backup.json', 'application/json');
+    notice('Backup download requested for ' + records.length + ' saved artwork(s).' + (dirty() ? ' Unsaved editor changes are excluded; save the artwork first to include them.' : ''));
+  });
+  $('csv').addEventListener('click', () => {
+    download('\uFEFF' + Core.toCSV(records), 'artwork-register.csv', 'text/csv;charset=utf-8');
+    notice('CSV download requested. Use JSON backups to restore records.' + (dirty() ? ' Unsaved editor changes are excluded.' : ''));
+  });
+  $('import-trigger').addEventListener('click', () => $('import').click());
+  $('import').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    try {
+      if (!file) return;
+      if (file.size > 5000000) throw new Error('Backup is too large. Choose a JSON file smaller than 5 MB.');
+      const imported = Core.parseBackup(await file.text());
+      const merged = Core.mergeRecords(records, imported);
+      const saved = await persist(merged.records);
+      if (!selectedId && !dirty()) resetEditor();
+      render();
+      notice(`${merged.added} artwork(s) imported; ${merged.skipped} identical record(s) skipped.` + (saved ? '' : ' Download a JSON backup before closing.'));
+    } catch (error) { notice(error.message, true); }
+    finally { event.target.value = ''; }
+  });
+  function certificate(record) {
+    const sheet = $('certificate-sheet'); const content = node('div', undefined, 'certificate');
+    content.append(node('p', 'ARTIST RECORD · ' + record.id, 'cert-top'), node('p', 'DRAFT / UNSIGNED', 'cert-draft'), node('h1', 'Certificate of Authenticity'), node('h2', record.title, 'cert-title'));
+    const dl = node('dl');
+    const values = [['Artist', record.artist], ['Artwork ID', record.id], ['Year', record.year || 'Not recorded'], ['Medium', record.medium], ['Dimensions', Core.dimensionsLabel(record)], ['Original / edition', record.edition || 'Not recorded'], ['Draft prepared', new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })]];
+    for (const [label, value] of values) dl.append(node('dt', label), node('dd', String(value)));
+    content.append(dl, node('p', 'By signing, the artist attests that the artwork described above is their original work and that the recorded details are accurate. Review all information before signing.', 'cert-statement'), node('p', 'Artist signature ________________________   Date ______________', 'signature'), node('p', 'Unsigned draft. Artwork Register records information supplied by its user and does not independently verify authorship, provenance or ownership. Private studio notes are excluded.', 'cert-footer'));
+    sheet.replaceChildren(content); sheet.hidden = false;
+  }
+  $('certificate').addEventListener('click', () => {
+    if (dirty()) { formError('Save your changes before printing a certificate draft.'); return; }
+    const record = records.find(r => r.id === selectedId);
+    if (!record) return;
+    certificate(record); window.print();
+  });
+  window.addEventListener('afterprint', () => { $('certificate-sheet').hidden = true; });
+  window.addEventListener('beforeunload', event => { if (writing || dirty() || (!storageAvailable && records.length)) { event.preventDefault(); event.returnValue = ''; } });
+  try {
+    storedRaw = localStorage.getItem(storageKey);
+    if (storedRaw !== null) {
+      try { records = Core.parseBackup(storedRaw); }
+      catch (_) { storageBlockedByInvalidData = true; storageAvailable = false; notice('The stored archive could not be read. Existing stored data has been left untouched. Import a known good backup to work in this session.', true); }
+    }
+    if (typeof navigator.locks?.request !== 'function') storageAvailable = false;
+  } catch (_) { storageAvailable = false; }
+  storageNote(); resetEditor(); render();
+})();
+
+</script>
+</body>
+</html>

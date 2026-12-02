@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A free, offline artwork register. Keep portable records and prepare unsigned certificate drafts.">
+  <title>Artwork Register</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to artworks</a>
+  <header class="masthead">
+    <a class="brand" href="#main" aria-label="Artwork Register home"><span class="mark" aria-hidden="true">a.</span><span>Artwork<br>Register</span></a>
+    <div class="header-note">A little order for your life's work.<span>PRIVATE BY DEFAULT · VERSION 0.1</span></div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">THE STUDIO, IN ORDER</p><h1 id="page-title">Make room<br>for the work.</h1><p class="lede">Keep your artwork records together. Export your archive.<br class="desktop"> Prepare a certificate draft when the work is ready to leave.</p></div>
+      <aside class="privacy"><span class="privacy-icon" aria-hidden="true">○</span><strong>Your records stay here.</strong><p>No account. No uploads. No analytics. This app makes no network requests. Download a JSON backup regularly; browser storage can be cleared or unavailable.</p><p id="storage-note" role="status"></p></aside>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="workspace" aria-label="Artwork workspace">
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="archive-title">The register <span id="count">0</span></h2></div><button id="new" class="button dark">+ New artwork</button></div>
+        <label class="search-label" for="search">Search artworks</label><input id="search" type="search" placeholder="Search by title, artist or ID…" maxlength="200">
+        <div id="artworks" class="artwork-list"></div>
+        <div class="archive-actions"><button id="backup" class="button">Download JSON backup</button><button id="csv" class="button">Export CSV</button><button id="import-trigger" class="button" type="button">Import JSON backup</button><input id="import" type="file" accept=".json,application/json" hidden></div>
+        <p class="helper">JSON preserves your full archive. CSV is for spreadsheets. Import merges new records and blocks conflicting IDs without overwriting your work.</p>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="section-heading"><div><p class="eyebrow">THE DETAILS MATTER</p><h2 id="editor-title">New artwork</h2></div><span id="edit-badge" class="badge">DRAFT RECORD</span></div>
+        <p class="helper required-note">Fields marked * are required.</p>
+        <form id="artwork-form">
+          <div class="two"><label>Artwork ID *<input name="id" required maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]*" autocomplete="off" aria-describedby="id-help"></label><label>Year<input name="year" type="number" min="1" max="9999" step="1" inputmode="numeric"></label></div>
+          <p id="id-help" class="helper">Use a unique, permanent ID. For example: DL-0001.</p>
+          <label>Artwork title *<input name="title" required maxlength="200"></label>
+          <label>Artist *<input name="artist" required maxlength="200" autocomplete="off"></label>
+          <label>Medium / materials *<textarea name="medium" required maxlength="500" rows="2" placeholder="Acrylic and marble dust on canvas"></textarea></label>
+          <fieldset><legend>Dimensions <span class="muted">optional · H × W × D</span></legend><div class="dimensions"><label>Height<input name="height" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Width<input name="width" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Depth<input name="depth" type="number" min="0.000001" max="100000" step="any" inputmode="decimal"></label><label>Unit<select name="unit"><option value="cm">cm</option><option value="in">in</option></select></label></div></fieldset>
+          <div class="two"><label>Original / edition<input name="edition" maxlength="100" placeholder="Unique work or 1/10"></label><label>Availability<select name="status"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label></div>
+          <label>Private studio notes<textarea name="notes" maxlength="3000" rows="3" placeholder="Condition, exhibition history or reminders. Notes are excluded from the certificate draft."></textarea></label>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button type="submit" class="button dark">Save artwork</button><button id="certificate" type="button" class="button" disabled>Print certificate draft</button><button id="delete" type="button" class="text-button danger" hidden>Delete</button></div>
+        </form>
+      </section>
+    </section>
+    <footer><p>ARTWORK REGISTER <span>—</span> An open-source studio utility.</p><p>Certificate drafts record your information; they do not verify authorship, provenance or ownership. Version 0.1 · MIT License</p></footer>
+  </main>
+  <section id="certificate-sheet" aria-label="Unsigned certificate draft" hidden></section>
+  <noscript><p class="notice">Enable JavaScript to use this offline artwork register.</p></noscript>
+  <script src="src/core.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.pdf
+artwork-register-backup*.json
+artwork-register*.csv
+private/
+playwright-report/
+test-results/
